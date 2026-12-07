@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Goal Bookshelf — Rak Buku Tabungan Impian</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #FAF6F0;
+      --wood-light: #DFC3A5;
+      --wood-mid: #C49E78;
+      --wood-dark: #8C6239;
+      --wood-shadow: #5C3D21;
+      --paper-bg: #FFFDF9;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: #2E2924;
+      background-image: radial-gradient(#E5DDD0 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .font-serif-book {
+      font-family: 'Lora', Georgia, serif;
+    }
+
+    /* Tekstur Sampul Buku */
+    .texture-linen {
+      background-image: 
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 3px);
+    }
+
+    .texture-leather {
+      background-image: 
+        radial-gradient(rgba(0,0,0,0.09) 1px, transparent 0),
+        radial-gradient(rgba(255,255,255,0.06) 1px, transparent 0);
+      background-size: 6px 6px;
+      background-position: 0 0, 3px 3px;
+    }
+
+    .texture-matte {
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(0,0,0,0.08) 100%);
+    }
+
+    .texture-ribbed {
+      background-image: repeating-linear-gradient(
+        90deg,
+        rgba(255,255,255,0.07) 0px,
+        rgba(255,255,255,0.07) 2px,
+        rgba(0,0,0,0.05) 2px,
+        rgba(0,0,0,0.05) 4px
+      );
+    }
+
+    /* Efek 3D Punggung Buku */
+    .book-spine {
+      transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+      box-shadow: 
+        inset 3px 0 6px rgba(255, 255, 255, 0.25),
+        inset -4px 0 8px rgba(0, 0, 0, 0.22),
+        4px 6px 12px rgba(46, 41, 36, 0.18);
+      transform-origin: bottom center;
+    }
+
+    .book-spine:hover {
+      transform: translateY(-14px) scale(1.03);
+      box-shadow: 
+        inset 3px 0 6px rgba(255, 255, 255, 0.3),
+        inset -4px 0 8px rgba(0, 0, 0, 0.25),
+        8px 18px 24px rgba(46, 41, 36, 0.24);
+      z-index: 20;
+    }
+
+    /* Papan Rak Kayu */
+    .wooden-shelf {
+      background: linear-gradient(180deg, #D5B28E 0%, #B88B5E 65%, #9C7046 100%);
+      border-top: 2px solid #EBD3B9;
+      box-shadow: 0 12px 22px -6px rgba(92, 61, 33, 0.35);
+    }
+
+    .wooden-shelf-lip {
+      background: linear-gradient(180deg, #8C6239 0%, #6E4A28 100%);
+      box-shadow: 0 6px 12px rgba(46, 41, 36, 0.25);
+    }
+
+    /* Halaman Jurnal Terbuka */
+    .open-book-spread {
+      background-color: var(--paper-bg);
+      box-shadow: 
+        0 20px 50px rgba(46, 41, 36, 0.18),
+        0 0 0 1px rgba(180, 165, 145, 0.35);
+    }
+
+    @media (min-width: 1024px) {
+      .book-crease {
+        background: linear-gradient(90deg, 
+          rgba(0,0,0,0) 0%, 
+          rgba(0,0,0,0.03) 47%, 
+          rgba(0,0,0,0.11) 50%, 
+          rgba(0,0,0,0.03) 53%, 
+          rgba(0,0,0,0) 100%
+        );
+      }
+    }
+
+    .lined-paper {
+      background-image: repeating-linear-gradient(
+        transparent,
+        transparent 31px,
+        #EFEAE1 31px,
+        #EFEAE1 32px
+      );
+      line-height: 32px;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #D1C7B8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B5A895; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header Minimalis -->
+  <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+    <div>
+      <div class="flex items-center gap-2.5">
+        <span class="text-2xl">📚</span>
+        <h1 class="font-serif-book text-2xl sm:text-3xl font-bold tracking-tight text-[#2E2924]">My Goal Bookshelf</h1>
+      </div>
+      <p class="text-sm text-[#6E655B] mt-0.5">Kelola dana impian &amp; sinking fund per buku dengan asisten AI</p>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto justify-end">
+      <!-- Pengaturan API Key Gemini -->
+      <button onclick="openApiModal()" id="apiStatusBtn" title="Atur Gemini API Key untuk Asisten AI" class="px-3 py-2 rounded-xl text-xs font-medium bg-white border border-[#E2D9CC] text-[#5C5349] hover:bg-[#F5EFE6] transition flex items-center gap-1.5 shadow-sm">
+        <span id="apiDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+        <span>API Key AI</span>
+      </button>
+
+      <!-- Export & Import JSON -->
+      <button onclick="exportDataJSON()" title="Download backup JSON" class="px-3 py-2 rounded-xl text-xs font-medium bg-white border border-[#E2D9CC] text-[#5C5349] hover:bg-[#F5EFE6] transition flex items-center gap-1.5 shadow-sm">
+        <span>⬇️</span> Backup
+      </button>
+      <label title="Restore dari file JSON" class="px-3 py-2 rounded-xl text-xs font-medium bg-white border border-[#E2D9CC] text-[#5C5349] hover:bg-[#F5EFE6] transition flex items-center gap-1.5 shadow-sm cursor-pointer">
+        <span>⬆️</span> Restore
+        <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importDataJSON(event)" />
+      </label>
+
+      <button onclick="openBookModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#3D352E] text-[#FAF6F0] hover:bg-[#2A241F] transition flex items-center gap-1.5 shadow-md">
+        <span>+</span> Buku Baru
+      </button>
+    </div>
+  </header>
+
+  <!-- Ringkasan Statistik Atas -->
+  <section class="w-full max-w-6xl mx-auto px-4 sm:px-6 mb-6">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+      <div class="bg-white/85 backdrop-blur-sm border border-[#E6DEC8] rounded-2xl p-4 shadow-sm">
+        <p class="text-xs font-medium uppercase tracking-wider text-[#857A6E]">Total Dana Terkumpul</p>
+        <p id="statTotalSaved" class="font-serif-book text-xl sm:text-2xl font-bold text-[#2E2924] mt-1">Rp 0</p>
+      </div>
+      <div class="bg-white/85 backdrop-blur-sm border border-[#E6DEC8] rounded-2xl p-4 shadow-sm">
+        <p class="text-xs font-medium uppercase tracking-wider text-[#857A6E]">Total Target Semua Buku</p>
+        <p id="statTotalTarget" class="font-serif-book text-xl sm:text-2xl font-bold text-[#2E2924] mt-1">Rp 0</p>
+      </div>
+      <div class="bg-white/85 backdrop-blur-sm border border-[#E6DEC8] rounded-2xl p-4 shadow-sm flex items-center justify-between">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-wider text-[#857A6E]">Progres Keseluruhan</p>
+          <p id="statOverallPercent" class="font-serif-book text-xl sm:text-2xl font-bold text-[#4A6B53] mt-1">0%</p>
+        </div>
+        <div class="w-12 h-12 rounded-full bg-[#F2ECE1] flex items-center justify-center text-xl" id="statBooksCountBadge">
+          0 📖
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Area Utama -->
+  <main class="w-full max-w-6xl mx-auto px-4 sm:px-6 pb-16 flex-1">
+    
+    <!-- VIEW 1: RAK BUKU INTERAKTIF -->
+    <div id="bookshelfView" class="animate-fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-semibold text-[#6E655B] flex items-center gap-2">
+          <span>Klik salah satu buku untuk membuka rincian &amp; asisten AI</span>
+        </h2>
+        <button onclick="resetDemoData()" class="text-xs text-[#9C8E7E] hover:text-[#5C5349] underline">
+          Reset Contoh Awal
+        </button>
+      </div>
+
+      <div id="shelvesContainer" class="space-y-10"></div>
+    </div>
+
+    <!-- VIEW 2: BUKU TERBUKA -->
+    <div id="openBookView" class="hidden animate-fade-in">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <button onclick="closeBook()" class="px-3.5 py-2 rounded-xl text-sm font-medium bg-white border border-[#E2D9CC] text-[#3D352E] hover:bg-[#F5EFE6] transition flex items-center gap-2 shadow-sm">
+          <span>←</span> Kembali ke Rak Buku
+        </button>
+
+        <div class="flex items-center gap-2">
+          <button onclick="openBookModal(currentBookId)" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-[#E2D9CC] text-[#5C5349] hover:bg-[#F5EFE6] transition flex items-center gap-1.5 shadow-sm">
+            <span>🎨</span> Custom Sampul &amp; Target
+          </button>
+          <button onclick="deleteCurrentBook()" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-white border border-red-200 text-red-600 hover:bg-red-50 transition flex items-center gap-1.5 shadow-sm">
+            <span>🗑️</span> Hapus Buku
+          </button>
+        </div>
+      </div>
+
+      <!-- Bingkai Buku Terbuka -->
+      <div id="bookOuterCover" class="p-2.5 sm:p-4 rounded-3xl shadow-xl transition-colors duration-300">
+        <div class="open-book-spread rounded-2xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 relative">
+          <div class="hidden lg:block book-crease absolute inset-y-0 left-1/2 -translate-x-1/2 w-12 pointer-events-none z-10"></div>
+
+          <!-- HALAMAN KIRI -->
+          <div class="p-5 sm:p-8 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#EAE2D3]">
+            <div>
+              <div class="flex items-start justify-between gap-3 pb-4 border-b border-[#EFEAE1]">
+                <div class="flex items-center gap-3">
+                  <div id="detailIconBox" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shadow-inner"></div>
+                  <div>
+                    <span id="detailCountdownBadge" class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-[#F3ECE1] text-[#6E5D4F] mb-1"></span>
+                    <h2 id="detailTitle" class="font-serif-book text-xl sm:text-2xl font-bold text-[#2E2924] leading-tight"></h2>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Progress Tabungan -->
+              <div class="my-5 bg-[#FAF6F0] border border-[#EAE2D3] rounded-2xl p-4">
+                <div class="flex items-end justify-between mb-2">
+                  <div>
+                    <p class="text-xs text-[#7A7065]">Dana Terkumpul</p>
+                    <p id="detailSavedAmount" class="font-serif-book text-xl sm:text-2xl font-bold text-[#2E2924]">Rp 0</p>
+                  </div>
+                  <div class="text-right">
+                    <p class="text-xs text-[#7A7065]">Target Goal</p>
+                    <p id="detailTargetAmount" class="text-sm font-semibold text-[#5C5349]">Rp 0</p>
+                  </div>
+                </div>
+
+                <div class="w-full h-3 bg-[#E6DEC8] rounded-full overflow-hidden">
+                  <div id="detailProgressBar" class="h-full rounded-full transition-all duration-500" style="width: 0%;"></div>
+                </div>
+
+                <div class="flex items-center justify-between mt-2 text-xs text-[#7A7065]">
+                  <span id="detailPercentText" class="font-semibold text-[#2E2924]">0% tercapai</span>
+                  <span id="detailRemainingText">Kurang Rp 0</span>
+                </div>
+              </div>
+
+              <!-- Rincian Pos Kebutuhan -->
+              <div>
+                <div class="flex items-center justify-between mb-2.5">
+                  <div>
+                    <h3 class="font-serif-book text-base font-bold text-[#2E2924]">Rincian Pos Kebutuhan</h3>
+                    <p id="checklistProgressLabel" class="text-[11px] text-[#857A6E]">0 dari 0 pos siap</p>
+                  </div>
+                  <button onclick="syncTargetWithBreakdown()" id="syncTargetBtn" class="text-xs font-medium text-[#8C6239] hover:underline hidden">
+                    Jadikan Total Pos sbg Target
+                  </button>
+                </div>
+
+                <div id="breakdownList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+
+                <form onsubmit="addBreakdownItem(event)" class="mt-3 flex flex-col sm:flex-row gap-2">
+                  <input type="text" id="newItemName" placeholder="Nama pos (misal: Tiket PP)" required class="flex-1 px-3 py-2 text-xs rounded-xl bg-white border border-[#DED5C7] focus:outline-none focus:border-[#8C6239]" />
+                  <input type="number" id="newItemCost" placeholder="Estimasi Rp" required min="1" class="w-full sm:w-32 px-3 py-2 text-xs rounded-xl bg-white border border-[#DED5C7] focus:outline-none focus:border-[#8C6239]" />
+                  <button type="submit" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#3D352E] text-white hover:bg-[#2A241F] transition">
+                    + Pos
+                  </button>
+                </form>
+
+                <div class="mt-3 pt-2.5 border-t border-dashed border-[#E2D9CC] flex items-center justify-between text-xs">
+                  <span class="text-[#7A7065]">Total Estimasi Rincian:</span>
+                  <span id="breakdownTotalText" class="font-bold text-[#2E2924]">Rp 0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Catatan -->
+            <div class="mt-6 pt-4 border-t border-[#EFEAE1]">
+              <label class="block text-xs font-semibold text-[#6E655B] mb-1">Catatan &amp; Wishlist Goal</label>
+              <textarea id="detailNotes" rows="2" onchange="saveBookNotes()" placeholder="Tulis catatan kecil, link barang, atau pengingat..." class="w-full px-3 py-2 text-xs rounded-xl bg-[#FAF6F0]/70 border border-[#E6DEC8] focus:outline-none focus:border-[#8C6239] resize-none"></textarea>
+            </div>
+          </div>
+
+          <!-- HALAMAN KANAN -->
+          <div class="p-5 sm:p-8 flex flex-col justify-between bg-[#FFFDF9]">
+            <!-- Kotak Asisten AI -->
+            <div class="bg-gradient-to-br from-[#F7F2E9] to-[#EFE6D8] border border-[#DFD3C0] rounded-2xl p-4 mb-6 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">✨</span>
+                  <h3 class="font-serif-book text-sm sm:text-base font-bold text-[#2E2924]">Asisten Perencana AI</h3>
+                </div>
+                <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/80 text-[#7A6248]">Gemini AI</span>
+              </div>
+              <p class="text-xs text-[#665C50] mb-3">Minta AI menghitung estimasi rincian biaya otomatis atau menyusun strategi nabung.</p>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input type="text" id="aiPromptInput" placeholder="Contoh: Trip Bangkok 3H2M hemat & belanja..." class="flex-1 px-3 py-2 text-xs rounded-xl bg-white border border-[#D8CCB8] focus:outline-none focus:border-[#8C6239]" />
+                <button onclick="askAIForBreakdown()" id="aiGenerateBtn" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#8C6239] text-white hover:bg-[#734E2C] transition flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm">
+                  <span>🪄</span> Estimasi Biaya
+                </button>
+              </div>
+
+              <div class="mt-2 flex flex-wrap items-center gap-2">
+                <button onclick="askAIForSavingPlan()" id="aiStrategyBtn" class="text-[11px] font-medium px-2.5 py-1 rounded-lg bg-white/80 hover:bg-white text-[#5C4936] border border-[#DFD3C0] transition">
+                  💡 Hitung Strategi Nabung Mingguan
+                </button>
+              </div>
+
+              <div id="aiResponseArea" class="hidden mt-3 pt-3 border-t border-[#DFD3C0] text-xs text-[#3D352E] space-y-2"></div>
+            </div>
+
+            <!-- Log Tabungan Masuk -->
+            <div class="flex-1 flex flex-col">
+              <h3 class="font-serif-book text-base font-bold text-[#2E2924] mb-2.5">Log Setoran Tabungan</h3>
+
+              <form onsubmit="addSavingDeposit(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-3">
+                <input type="number" id="depositAmount" placeholder="Nominal Rp" required min="1" class="sm:col-span-4 px-3 py-2 text-xs rounded-xl bg-white border border-[#DED5C7] focus:outline-none focus:border-[#8C6239]" />
+                <input type="text" id="depositNote" placeholder="Keterangan (misal: Gajian)" class="sm:col-span-4 px-3 py-2 text-xs rounded-xl bg-white border border-[#DED5C7] focus:outline-none focus:border-[#8C6239]" />
+                <input type="date" id="depositDate" required class="sm:col-span-4 px-2.5 py-2 text-xs rounded-xl bg-white border border-[#DED5C7] focus:outline-none focus:border-[#8C6239]" />
+                <button type="submit" class="sm:col-span-12 py-2 rounded-xl text-xs font-semibold bg-[#4A6B53] text-white hover:bg-[#3B5743] transition shadow-sm">
+                  + Catat Setoran Tabungan
+                </button>
+              </form>
+
+              <div class="flex-1 bg-[#FAF6F0]/60 border border-[#EAE2D3] rounded-2xl p-3 overflow-y-auto max-h-60 lined-paper">
+                <div id="depositsList" class="space-y-1"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL TAMBAH / CUSTOM BUKU -->
+  <div id="bookModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D9CC] rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 id="modalTitle" class="font-serif-book text-xl font-bold text-[#2E2924]">Buat Buku Goal Baru</h3>
+        <button onclick="closeBookModal()" class="w-8 h-8 rounded-full bg-[#F3ECE1] text-[#5C5349] hover:bg-[#E6DEC8] flex items-center justify-center">✕</button>
+      </div>
+
+      <form onsubmit="saveBookForm(event)" class="space-y-4">
+        <input type="hidden" id="editBookId" />
+
+        <div class="flex items-center gap-4 p-3 rounded-2xl bg-[#FAF6F0] border border-[#EAE2D3]">
+          <div id="previewBookSpine" class="w-12 h-24 rounded-lg flex flex-col items-center justify-between py-2 px-1 text-white shadow-md transition-all texture-linen" style="background-color: #6B8E78;">
+            <span id="previewBookIcon" class="text-base">✈️</span>
+            <span id="previewBookTitle" class="text-[8px] font-bold text-center leading-tight line-clamp-2">Judul Goal</span>
+            <div class="w-8 h-1 bg-black/25 rounded-full overflow-hidden">
+              <div class="w-1/2 h-full bg-white/90"></div>
+            </div>
+          </div>
+          <div class="text-xs text-[#6E655B]">
+            <p class="font-semibold text-[#2E2924]">Pratinjau Punggung Buku</p>
+            <p class="mt-0.5">Pilih warna, tekstur sampul, dan ikon agar setiap buku di rak punya karakter unik.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-2.5">
+          <div class="col-span-1">
+            <label class="block text-xs font-semibold text-[#5C5349] mb-1">Ikon</label>
+            <input type="text" id="bookIconInput" value="🎯" maxlength="4" oninput="updateBookPreview()" class="w-full px-2 py-2 text-center text-lg rounded-xl bg-white border border-[#DED5C7]" />
+          </div>
+          <div class="col-span-3">
+            <label class="block text-xs font-semibold text-[#5C5349] mb-1">Nama Goal / Judul Buku</label>
+            <input type="text" id="bookTitleInput" required placeholder="Misal: Trip Thailand 3D2N" oninput="updateBookPreview()" class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-[#DED5C7]" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-[#5C5349] mb-1">Target Nominal (Rp)</label>
+            <input type="number" id="bookTargetInput" required min="1000" placeholder="8000000" class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-[#DED5C7]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#5C5349] mb-1">Tanggal Target</label>
+            <input type="date" id="bookDeadlineInput" required class="w-full px-3 py-2 text-sm rounded-xl bg-white border border-[#DED5C7]" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#5C5349] mb-1.5">Warna Sampul Buku</label>
+          <div id="colorPalettePicker" class="grid grid-cols-5 gap-2.5"></div>
+          <input type="hidden" id="bookColorInput" value="#6B8E78" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-[#5C5349] mb-1.5">Tekstur Bahan Sampul</label>
+          <div class="grid grid-cols-2 gap-2">
+            <label class="cursor-pointer">
+              <input type="radio" name="bookTexture" value="texture-linen" checked onchange="updateBookPreview()" class="peer hidden" />
+              <div class="px-3 py-2 text-xs text-center rounded-xl border border-[#DED5C7] peer-checked:border-[#3D352E] peer-checked:bg-[#3D352E] peer-checked:text-white transition">Linen</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="bookTexture" value="texture-leather" onchange="updateBookPreview()" class="peer hidden" />
+              <div class="px-3 py-2 text-xs text-center rounded-xl border border-[#DED5C7] peer-checked:border-[#3D352E] peer-checked:bg-[#3D352E] peer-checked:text-white transition">Leather</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="bookTexture" value="texture-matte" onchange="updateBookPreview()" class="peer hidden" />
+              <div class="px-3 py-2 text-xs text-center rounded-xl border border-[#DED5C7] peer-checked:border-[#3D352E] peer-checked:bg-[#3D352E] peer-checked:text-white transition">Matte Hardcover</div>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="bookTexture" value="texture-ribbed" onchange="updateBookPreview()" class="peer hidden" />
+              <div class="px-3 py-2 text-xs text-center rounded-xl border border-[#DED5C7] peer-checked:border-[#3D352E] peer-checked:bg-[#3D352E] peer-checked:text-white transition">Ribbed Paper</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2">
+          <button type="button" onclick="closeBookModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-[#F3ECE1] text-[#5C5349]">Batal</button>
+          <button type="submit" class="px-5 py-2 rounded-xl text-xs font-semibold bg-[#3D352E] text-white hover:bg-[#2A241F]">Simpan Buku</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL API KEY GEMINI -->
+  <div id="apiModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-[#FFFDF9] border border-[#E2D9CC] rounded-3xl max-w-md w-full p-6 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-serif-book text-lg font-bold text-[#2E2924]">Pengaturan Gemini API Key</h3>
+        <button onclick="closeApiModal()" class="w-8 h-8 rounded-full bg-[#F3ECE1] text-[#5C5349] flex items-center justify-center">✕</button>
+      </div>
+      <p class="text-xs text-[#6E655B] leading-relaxed mb-3">
+        Agar asisten AI dapat menyusun estimasi biaya &amp; strategi nabung di website Vercel kamu, masukkan <b>Gemini API Key</b> gratis dari <a href="https://aistudio.google.com/apikey" target="_blank" class="text-[#8C6239] underline font-semibold">Google AI Studio</a>. Key tersimpan aman hanya di browser perangkatmu.
+      </p>
+      <input type="password" id="geminiApiKeyInput" placeholder="Tempel AIzaSy... di sini" class="w-full px-3 py-2.5 text-xs rounded-xl bg-white border border-[#DED5C7] focus:outline-none focus:border-[#8C6239] mb-4" />
+      <div class="flex justify-end gap-2">
+        <button onclick="closeApiModal()" class="px-4 py-2 rounded-xl text-xs font-medium bg-[#F3ECE1] text-[#5C5349]">Tutup</button>
+        <button onclick="saveApiKey()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#3D352E] text-white">Simpan Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-[#2E2924] text-[#FAF6F0] text-xs font-medium px-4 py-3 rounded-xl shadow-lg"></div>
+
+  <script>
+    const BOOK_COLORS = [
+      { name: 'Sage Green', hex: '#6B8E78', text: '#FFFFFF' },
+      { name: 'Terracotta', hex: '#C26D53', text: '#FFFFFF' },
+      { name: 'Dusty Pink', hex: '#C98A92', text: '#FFFFFF' },
+      { name: 'Cream Linen', hex: '#DFD3BE', text: '#2E2924' },
+      { name: 'Navy Leather', hex: '#384B66', text: '#FFFFFF' },
+      { name: 'Mocha', hex: '#7D614C', text: '#FFFFFF' },
+      { name: 'Lavender', hex: '#8E82A6', text: '#FFFFFF' },
+      { name: 'Butter Yellow', hex: '#D9B45B', text: '#2E2924' },
+      { name: 'Warm Olive', hex: '#7A8252', text: '#FFFFFF' },
+      { name: 'Dusty Blue', hex: '#6E8EA3', text: '#FFFFFF' }
+    ];
+
+    const STORAGE_KEY = 'elisa_goal_bookshelf_v1';
+    const API_STORAGE_KEY = 'elisa_gemini_api_key';
+
+    const DEFAULT_BOOKS = [
+      {
+        id: 'book-thailand',
+        title: 'Trip Thailand 3D2N',
+        icon: '✈️',
+        color: '#6B8E78',
+        textColor: '#FFFFFF',
+        texture: 'texture-linen',
+        targetAmount: 7500000,
+        deadline: '2027-02-15',
+        notes: 'Liburan 3 hari 2 malam ke Bangkok bareng sahabat. Fokus kuliner halal/friendly, Chatuchak, dan belanja skincare.',
+        breakdown: [
+          { id: 'b1', name: 'Tiket Pesawat PP Jakarta–Bangkok', cost: 2800000, done: true },
+          { id: 'b2', name: 'Hotel 2 Malam (Area Pratunam/Siam)', cost: 1400000, done: false },
+          { id: 'b3', name: 'Makan & Street Food 3 Hari', cost: 1200000, done: false },
+          { id: 'b4', name: 'Transport BTS/MRT & Grab', cost: 600000, done: false },
+          { id: 'b5', name: 'Belanja & Oleh-oleh', cost: 1500000, done: false }
+        ],
+        deposits: [
+          { id: 'd1', date: '2026-11-27', amount: 1500000, note: 'Sisihan gajian November' },
+          { id: 'd2', date: '2026-12-05', amount: 1250000, note: 'Bonus project digital invitation' }
+        ]
+      },
+      {
+        id: 'book-ipad',
+        title: 'iPad Air M2 + Pencil',
+        icon: '📱',
+        color: '#384B66',
+        textColor: '#FFFFFF',
+        texture: 'texture-leather',
+        targetAmount: 11500000,
+        deadline: '2027-04-30',
+        notes: 'Untuk desain undangan digital Ellogic & eh.projects, editing video, dan catatan kuliah.',
+        breakdown: [
+          { id: 'b21', name: 'iPad Air M2 11-inch (128GB)', cost: 9200000, done: false },
+          { id: 'b22', name: 'Apple Pencil USB-C / Pro', cost: 1700000, done: false },
+          { id: 'b23', name: 'Case & Paperlike Screen Protector', cost: 600000, done: false }
+        ],
+        deposits: [
+          { id: 'd21', date: '2026-11-28', amount: 2500000, note: 'Tabungan awal gadget' },
+          { id: 'd22', date: '2026-12-06', amount: 1800000, note: 'Fee desain konten freelance' }
+        ]
+      },
+      {
+        id: 'book-lebaran',
+        title: 'Lebaran 2027',
+        icon: '🌙',
+        color: '#C26D53',
+        textColor: '#FFFFFF',
+        texture: 'texture-ribbed',
+        targetAmount: 6000000,
+        deadline: '2027-03-08',
+        notes: 'Mudik ke Paguyangan Brebes, salam tempel keluarga, dan hampers.',
+        breakdown: [
+          { id: 'b31', name: 'Amplop Orang Tua & Adik', cost: 2500000, done: false },
+          { id: 'b32', name: 'Transport Mudik PP Jakarta–Brebes', cost: 1000000, done: false },
+          { id: 'b33', name: 'Outfit Lebaran Minimalist', cost: 1200000, done: false },
+          { id: 'b34', name: 'Hampers & Kue Kering', cost: 1300000, done: false }
+        ],
+        deposits: [
+          { id: 'd31', date: '2026-12-01', amount: 1500000, note: 'Setoran perdana pos Lebaran' }
+        ]
+      }
+    ];
+
+    let books = [];
+    let currentBookId = null;
+
+    function init() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        try { books = JSON.parse(saved); } catch (e) { books = structuredClone(DEFAULT_BOOKS); }
+      } else {
+        books = structuredClone(DEFAULT_BOOKS);
+        saveToStorage();
+      }
+      renderColorPicker();
+      renderBookshelf();
+      updateGlobalStats();
+      updateApiIndicator();
+    }
+
+    function saveToStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+      updateGlobalStats();
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num || 0).toLocaleString('id-ID');
+    }
+
+    function getBookSavedTotal(book) {
+      return (book.deposits || []).reduce((sum, d) => sum + Number(d.amount || 0), 0);
+    }
+
+    function getBookBreakdownTotal(book) {
+      return (book.breakdown || []).reduce((sum, b) => sum + Number(b.cost || 0), 0);
+    }
+
+    function getDaysRemaining(deadlineStr) {
+      if (!deadlineStr) return null;
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(deadlineStr);
+      target.setHours(0, 0, 0, 0);
+      return Math.ceil((target - today) / (1000 * 60 * 60 * 24));
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2800);
+    }
+
+    function updateGlobalStats() {
+      const totalSaved = books.reduce((sum, b) => sum + getBookSavedTotal(b), 0);
+      const totalTarget = books.reduce((sum, b) => sum + Number(b.targetAmount || 0), 0);
+      const percent = totalTarget > 0 ? Math.min(100, Math.round((totalSaved / totalTarget) * 100)) : 0;
+
+      document.getElementById('statTotalSaved').textContent = formatRupiah(totalSaved);
+      document.getElementById('statTotalTarget').textContent = formatRupiah(totalTarget);
+      document.getElementById('statOverallPercent').textContent = percent + '%';
+      document.getElementById('statBooksCountBadge').textContent = `${books.length} 📖`;
+    }
+
+    function renderBookshelf() {
+      const container = document.getElementById('shelvesContainer');
+      container.innerHTML = '';
+
+      if (books.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 bg-white/60 rounded-3xl border border-dashed border-[#D6CBB9]">
+            <p class="text-4xl mb-3">📚</p>
+            <p class="font-serif-book text-lg font-bold text-[#2E2924]">Rak bukumu masih kosong</p>
+            <p class="text-xs text-[#7A7065] mt-1 mb-4">Tambahkan buku goal pertamamu untuk mulai merencanakan tabungan impian.</p>
+            <button onclick="openBookModal()" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#3D352E] text-white">+ Buat Buku Pertama</button>
+          </div>
+        `;
+        return;
+      }
+
+      const booksPerShelf = window.innerWidth < 640 ? 3 : 5;
+      for (let i = 0; i < books.length; i += booksPerShelf) {
+        const shelfBooks = books.slice(i, i + booksPerShelf);
+        const shelfEl = document.createElement('div');
+        shelfEl.className = 'relative pt-4';
+
+        const rowEl = document.createElement('div');
+        rowEl.className = 'flex items-end justify-center sm:justify-start gap-3 sm:gap-5 px-4 sm:px-8 min-h-[235px]';
+
+        shelfBooks.forEach((book, idx) => {
+          const saved = getBookSavedTotal(book);
+          const target = Number(book.targetAmount || 1);
+          const pct = Math.min(100, Math.round((saved / target) * 100));
+          const heights = ['h-52', 'h-56', 'h-48', 'h-54', 'h-52'];
+          const heightClass = heights[(i + idx) % heights.length];
+
+          const bookBtn = document.createElement('button');
+          bookBtn.onclick = () => openBook(book.id);
+          bookBtn.className = `book-spine ${heightClass} w-24 sm:w-28 rounded-t-lg rounded-b-xs p-2.5 flex flex-col items-center justify-between text-center relative cursor-pointer select-none ${book.texture || 'texture-linen'}`;
+          bookBtn.style.backgroundColor = book.color;
+          bookBtn.style.color = book.textColor || '#FFFFFF';
+
+          bookBtn.innerHTML = `
+            <div class="w-full flex flex-col items-center gap-1">
+              <div class="w-10 h-0.5 rounded-full bg-current opacity-30"></div>
+              <span class="text-xl sm:text-2xl mt-1 drop-shadow-xs">${book.icon || '📘'}</span>
+            </div>
+            <div class="my-auto px-1">
+              <p class="font-serif-book font-bold text-xs sm:text-sm leading-snug line-clamp-3">${book.title}</p>
+              <p class="text-[10px] opacity-80 mt-1 font-medium">${formatRupiah(target).replace('Rp ', 'Rp')}</p>
+            </div>
+            <div class="w-full space-y-1">
+              <div class="flex items-center justify-between text-[10px] font-bold opacity-95">
+                <span>${pct >= 100 ? 'LUNAS' : pct + '%'}</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-black/25 overflow-hidden">
+                <div class="h-full rounded-full bg-white/95 transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          `;
+          rowEl.appendChild(bookBtn);
+        });
+
+        const plank = document.createElement('div');
+        plank.innerHTML = `
+          <div class="wooden-shelf h-4 rounded-t-md w-full"></div>
+          <div class="wooden-shelf-lip h-3 rounded-b-lg w-[98%] mx-auto"></div>
+        `;
+
+        shelfEl.appendChild(rowEl);
+        shelfEl.appendChild(plank);
+        container.appendChild(shelfEl);
+      }
+    }
+
+    function openBook(bookId) {
+      currentBookId = bookId;
+      document.getElementById('bookshelfView').classList.add('hidden');
+      document.getElementById('openBookView').classList.remove('hidden');
+      document.getElementById('aiResponseArea').classList.add('hidden');
+      document.getElementById('depositDate').value = new Date().toISOString().split('T')[0];
+      renderOpenBookDetails();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeBook() {
+      currentBookId = null;
+      document.getElementById('openBookView').classList.add('hidden');
+      document.getElementById('bookshelfView').classList.remove('hidden');
+      renderBookshelf();
+    }
+
+    function renderOpenBookDetails() {
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+
+      const outer = document.getElementById('bookOuterCover');
+      outer.style.backgroundColor = book.color;
+      outer.className = `p-2.5 sm:p-4 rounded-3xl shadow-xl transition-colors duration-300 ${book.texture || 'texture-linen'}`;
+
+      const iconBox = document.getElementById('detailIconBox');
+      iconBox.textContent = book.icon || '📘';
+      iconBox.style.backgroundColor = book.color + '22';
+
+      document.getElementById('detailTitle').textContent = book.title;
+
+      const days = getDaysRemaining(book.deadline);
+      const badge = document.getElementById('detailCountdownBadge');
+      if (days === null) badge.textContent = 'Tanpa tenggat';
+      else if (days < 0) badge.textContent = `Lewat ${Math.abs(days)} hari (${book.deadline})`;
+      else if (days === 0) badge.textContent = 'Hari target tiba!';
+      else badge.textContent = `⏳ ${days} hari lagi (${book.deadline})`;
+
+      const saved = getBookSavedTotal(book);
+      const target = Number(book.targetAmount || 0);
+      const pct = target > 0 ? Math.min(100, Math.round((saved / target) * 100)) : 0;
+      const remaining = Math.max(0, target - saved);
+
+      document.getElementById('detailSavedAmount').textContent = formatRupiah(saved);
+      document.getElementById('detailTargetAmount').textContent = formatRupiah(target);
+      document.getElementById('detailProgressBar').style.width = pct + '%';
+      document.getElementById('detailProgressBar').style.backgroundColor = book.color === '#DFD3BE' ? '#8C6239' : book.color;
+      document.getElementById('detailPercentText').textContent = `${pct}% tercapai`;
+      document.getElementById('detailRemainingText').textContent = remaining === 0 ? '🎉 Target tercapai!' : `Kurang ${formatRupiah(remaining)}`;
+      document.getElementById('detailNotes').value = book.notes || '';
+
+      renderBreakdownList(book);
+      renderDepositsList(book);
+    }
+
+    function renderBreakdownList(book) {
+      const listEl = document.getElementById('breakdownList');
+      listEl.innerHTML = '';
+
+      const items = book.breakdown || [];
+      const doneCount = items.filter(i => i.done).length;
+      document.getElementById('checklistProgressLabel').textContent = `${doneCount} dari ${items.length} pos siap`;
+
+      if (items.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-[#9C8E7E] italic py-2">Belum ada rincian pos. Tambahkan manual atau minta AI membuatkannya.</p>`;
+      } else {
+        items.forEach(item => {
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white border border-[#EAE2D3] text-xs';
+          row.innerHTML = `
+            <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
+              <input type="checkbox" ${item.done ? 'checked' : ''} onchange="toggleBreakdownDone('${item.id}')" class="rounded accent-[#4A6B53] w-3.5 h-3.5" />
+              <span class="${item.done ? 'line-through text-[#9C8E7E]' : 'text-[#2E2924] font-medium'}">${item.name}</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-[#5C5349]">${formatRupiah(item.cost)}</span>
+              <button onclick="removeBreakdownItem('${item.id}')" class="text-[#B5A895] hover:text-red-500">✕</button>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+      }
+
+      const totalBreakdown = getBookBreakdownTotal(book);
+      document.getElementById('breakdownTotalText').textContent = formatRupiah(totalBreakdown);
+
+      const syncBtn = document.getElementById('syncTargetBtn');
+      if (totalBreakdown > 0 && totalBreakdown !== Number(book.targetAmount)) syncBtn.classList.remove('hidden');
+      else syncBtn.classList.add('hidden');
+    }
+
+    function toggleBreakdownDone(itemId) {
+      const book = books.find(b => b.id === currentBookId);
+      const item = book?.breakdown.find(i => i.id === itemId);
+      if (item) {
+        item.done = !item.done;
+        saveToStorage();
+        renderBreakdownList(book);
+      }
+    }
+
+    function addBreakdownItem(e) {
+      e.preventDefault();
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+      const nameInput = document.getElementById('newItemName');
+      const costInput = document.getElementById('newItemCost');
+
+      book.breakdown.push({
+        id: 'b-' + Date.now(),
+        name: nameInput.value.trim(),
+        cost: Number(costInput.value),
+        done: false
+      });
+
+      nameInput.value = '';
+      costInput.value = '';
+      saveToStorage();
+      renderBreakdownList(book);
+      showToast('Pos kebutuhan ditambahkan');
+    }
+
+    function removeBreakdownItem(itemId) {
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+      book.breakdown = book.breakdown.filter(i => i.id !== itemId);
+      saveToStorage();
+      renderBreakdownList(book);
+    }
+
+    function syncTargetWithBreakdown() {
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+      book.targetAmount = getBookBreakdownTotal(book);
+      saveToStorage();
+      renderOpenBookDetails();
+      showToast('Target buku diperbarui mengikuti total rincian!');
+    }
+
+    function saveBookNotes() {
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+      book.notes = document.getElementById('detailNotes').value;
+      saveToStorage();
+    }
+
+    function renderDepositsList(book) {
+      const listEl = document.getElementById('depositsList');
+      listEl.innerHTML = '';
+      const deposits = [...(book.deposits || [])].sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      if (deposits.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-[#9C8E7E] italic py-2">Belum ada riwayat setoran tabungan di buku ini.</p>`;
+        return;
+      }
+
+      deposits.forEach(dep => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between text-xs py-1';
+        row.innerHTML = `
+          <div>
+            <span class="font-semibold text-[#4A6B53]">+${formatRupiah(dep.amount)}</span>
+            <span class="text-[#5C5349] ml-1.5">${dep.note || 'Setoran tabungan'}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-[11px] text-[#857A6E]">${dep.date}</span>
+            <button onclick="removeDeposit('${dep.id}')" class="text-[#B5A895] hover:text-red-500">✕</button>
+          </div>
+        `;
+        listEl.appendChild(row);
+      });
+    }
+
+    function addSavingDeposit(e) {
+      e.preventDefault();
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+
+      const amount = Number(document.getElementById('depositAmount').value);
+      const note = document.getElementById('depositNote').value.trim();
+      const date = document.getElementById('depositDate').value || new Date().toISOString().split('T')[0];
+
+      book.deposits.push({ id: 'dep-' + Date.now(), amount, note: note || 'Setoran tabungan', date });
+      document.getElementById('depositAmount').value = '';
+      document.getElementById('depositNote').value = '';
+      saveToStorage();
+      renderOpenBookDetails();
+      showToast(`Setoran ${formatRupiah(amount)} dicatat!`);
+    }
+
+    function removeDeposit(depId) {
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+      book.deposits = book.deposits.filter(d => d.id !== depId);
+      saveToStorage();
+      renderOpenBookDetails();
+    }
+
+    /* =========================================================
+       INTEGRASI GEMINI AI
+       ========================================================= */
+    function openApiModal() {
+      document.getElementById('geminiApiKeyInput').value = localStorage.getItem(API_STORAGE_KEY) || '';
+      document.getElementById('apiModal').classList.remove('hidden');
+    }
+
+    function closeApiModal() {
+      document.getElementById('apiModal').classList.add('hidden');
+    }
+
+    function saveApiKey() {
+      const val = document.getElementById('geminiApiKeyInput').value.trim();
+      if (val) localStorage.setItem(API_STORAGE_KEY, val);
+      else localStorage.removeItem(API_STORAGE_KEY);
+      updateApiIndicator();
+      closeApiModal();
+      showToast(val ? 'Gemini API Key tersimpan!' : 'API Key dihapus');
+    }
+
+    function updateApiIndicator() {
+      const hasKey = Boolean(localStorage.getItem(API_STORAGE_KEY));
+      const dot = document.getElementById('apiDot');
+      dot.className = hasKey ? 'w-2 h-2 rounded-full bg-emerald-500' : 'w-2 h-2 rounded-full bg-amber-400';
+    }
+
+    async function callGeminiAPI(promptText, isJson = false) {
+      const apiKey = localStorage.getItem(API_STORAGE_KEY);
+      if (!apiKey) {
+        openApiModal();
+        throw new Error('Masukkan Gemini API Key terlebih dahulu.');
+      }
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const body = {
+        contents: [{ parts: [{ text: promptText }] }],
+        ...(isJson ? { generationConfig: { responseMimeType: "application/json" } } : {})
+      };
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body)
+      });
+
+      if (!res.ok) throw new Error('Gagal terhubung ke Gemini API. Pastikan API Key valid.');
+      const data = await res.json();
+      return data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+    }
+
+    async function askAIForBreakdown() {
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+
+      const userQuery = document.getElementById('aiPromptInput').value.trim() || book.title;
+      const btn = document.getElementById('aiGenerateBtn');
+      const resArea = document.getElementById('aiResponseArea');
+
+      btn.disabled = true;
+      btn.innerHTML = '⏳ Menghitung...';
+      resArea.classList.remove('hidden');
+      resArea.innerHTML = `<p class="italic text-[#7A7065]">AI sedang menyusun rincian estimasi biaya realistis dalam Rupiah...</p>`;
+
+      try {
+        const prompt = `Kamu adalah perencana keuangan pribadi di Indonesia. Buatkan rincian pos pengeluaran realistis (dalam Rupiah, angka bulat) untuk tujuan keuangan: "${book.title}" dengan detail tambahan: "${userQuery}".
+        Kembalikan HANYA format JSON valid berupa array of objects seperti ini:
+        [{"name": "Nama pos pengeluaran", "cost": 1500000}]
+        Maksimal 6 pos pengeluaran yang paling relevan.`;
+
+        const raw = await callGeminiAPI(prompt, true);
+        const items = JSON.parse(raw);
+        window._lastAiItems = items;
+
+        const total = items.reduce((s, i) => s + Number(i.cost || 0), 0);
+        resArea.innerHTML = `
+          <p class="font-semibold text-[#2E2924]">Rekomendasi Rincian Biaya AI (Total: ${formatRupiah(total)}):</p>
+          <ul class="space-y-1 pl-1">
+            ${items.map(i => `<li class="flex justify-between"><span>• ${i.name}</span><span class="font-semibold">${formatRupiah(i.cost)}</span></li>`).join('')}
+          </ul>
+          <button onclick="applyAiBreakdownToBook()" class="mt-2 w-full py-1.5 rounded-xl bg-[#3D352E] text-white font-semibold hover:bg-[#2A241F] transition">
+            + Masukkan Semua ke Rincian Buku
+          </button>
+        `;
+      } catch (err) {
+        resArea.innerHTML = `<p class="text-red-600">${err.message}</p>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🪄</span> Estimasi Biaya';
+      }
+    }
+
+    function applyAiBreakdownToBook() {
+      const book = books.find(b => b.id === currentBookId);
+      const items = window._lastAiItems || [];
+      if (!book || items.length === 0) return;
+
+      items.forEach((item, idx) => {
+        book.breakdown.push({
+          id: 'ai-' + Date.now() + '-' + idx,
+          name: item.name,
+          cost: Number(item.cost || 0),
+          done: false
+        });
+      });
+
+      saveToStorage();
+      renderBreakdownList(book);
+      showToast(`${items.length} pos dari AI ditambahkan ke buku!`);
+    }
+
+    async function askAIForSavingPlan() {
+      const book = books.find(b => b.id === currentBookId);
+      if (!book) return;
+
+      const btn = document.getElementById('aiStrategyBtn');
+      const resArea = document.getElementById('aiResponseArea');
+      const saved = getBookSavedTotal(book);
+      const remaining = Math.max(0, Number(book.targetAmount) - saved);
+      const days = getDaysRemaining(book.deadline);
+
+      btn.disabled = true;
+      resArea.classList.remove('hidden');
+      resArea.innerHTML = `<p class="italic text-[#7A7065]">AI sedang menganalisis jadwal tabunganmu...</p>`;
+
+      try {
+        const prompt = `Berikan strategi menabung singkat, praktis, dan ramah (maksimal 4 kalimat) dalam Bahasa Indonesia untuk mencapai goal "${book.title}".
+        Data saat ini:
+        - Target: ${formatRupiah(book.targetAmount)}
+        - Sudah terkumpul: ${formatRupiah(saved)}
+        - Kekurangan: ${formatRupiah(remaining)}
+        - Sisa waktu: ${days !== null ? days + ' hari menuju ' + book.deadline : 'belum ditentukan'}
+        Hitung nominal ideal yang perlu disisihkan per minggu dan per bulan.`;
+
+        const reply = await callGeminiAPI(prompt, false);
+        resArea.innerHTML = `<div class="p-2.5 rounded-xl bg-white/80 leading-relaxed">${reply.replace(/\n/g, '<br>')}</div>`;
+      } catch (err) {
+        resArea.innerHTML = `<p class="text-red-600">${err.message}</p>`;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    /* =========================================================
+       MODAL CUSTOM & CRUD BUKU
+       ========================================================= */
+    function renderColorPicker() {
+      const container = document.getElementById('colorPalettePicker');
+      container.innerHTML = '';
+      BOOK_COLORS.forEach(c => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.title = c.name;
+        btn.className = 'w-8 h-8 rounded-full border-2 border-white shadow-sm hover:scale-110 transition mx-auto';
+        btn.style.backgroundColor = c.hex;
+        btn.onclick = () => {
+          document.getElementById('bookColorInput').value = c.hex;
+          updateBookPreview();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function updateBookPreview() {
+      const icon = document.getElementById('bookIconInput').value || '📘';
+      const title = document.getElementById('bookTitleInput').value || 'Judul Goal';
+      const color = document.getElementById('bookColorInput').value || '#6B8E78';
+      const texture = document.querySelector('input[name="bookTexture"]:checked')?.value || 'texture-linen';
+      const colorObj = BOOK_COLORS.find(c => c.hex === color);
+
+      const preview = document.getElementById('previewBookSpine');
+      preview.style.backgroundColor = color;
+      preview.style.color = colorObj ? colorObj.text : '#FFFFFF';
+      preview.className = `w-12 h-24 rounded-lg flex flex-col items-center justify-between py-2 px-1 shadow-md transition-all ${texture}`;
+      document.getElementById('previewBookIcon').textContent = icon;
+      document.getElementById('previewBookTitle').textContent = title;
+    }
+
+    function openBookModal(bookId = null) {
+      const modal = document.getElementById('bookModal');
+      modal.classList.remove('hidden');
+
+      if (bookId) {
+        const book = books.find(b => b.id === bookId);
+        document.getElementById('modalTitle').textContent = 'Edit Sampul & Target Buku';
+        document.getElementById('editBookId').value = book.id;
+        document.getElementById('bookIconInput').value = book.icon;
+        document.getElementById('bookTitleInput').value = book.title;
+        document.getElementById('bookTargetInput').value = book.targetAmount;
+        document.getElementById('bookDeadlineInput').value = book.deadline;
+        document.getElementById('bookColorInput').value = book.color;
+        const radio = document.querySelector(`input[name="bookTexture"][value="${book.texture}"]`);
+        if (radio) radio.checked = true;
+      } else {
+        document.getElementById('modalTitle').textContent = 'Buat Buku Goal Baru';
+        document.getElementById('editBookId').value = '';
+        document.getElementById('bookIconInput').value = '🎯';
+        document.getElementById('bookTitleInput').value = '';
+        document.getElementById('bookTargetInput').value = '';
+        const nextMonth = new Date();
+        nextMonth.setMonth(nextMonth.getMonth() + 3);
+        document.getElementById('bookDeadlineInput').value = nextMonth.toISOString().split('T')[0];
+        document.getElementById('bookColorInput').value = '#6B8E78';
+      }
+      updateBookPreview();
+    }
+
+    function closeBookModal() {
+      document.getElementById('bookModal').classList.add('hidden');
+    }
+
+    function saveBookForm(e) {
+      e.preventDefault();
+      const editId = document.getElementById('editBookId').value;
+      const icon = document.getElementById('bookIconInput').value.trim() || '📘';
+      const title = document.getElementById('bookTitleInput').value.trim();
+      const targetAmount = Number(document.getElementById('bookTargetInput').value);
+      const deadline = document.getElementById('bookDeadlineInput').value;
+      const color = document.getElementById('bookColorInput').value;
+      const texture = document.querySelector('input[name="bookTexture"]:checked')?.value || 'texture-linen';
+      const colorObj = BOOK_COLORS.find(c => c.hex === color);
+      const textColor = colorObj ? colorObj.text : '#FFFFFF';
+
+      if (editId) {
+        const book = books.find(b => b.id === editId);
+        Object.assign(book, { icon, title, targetAmount, deadline, color, textColor, texture });
+        saveToStorage();
+        closeBookModal();
+        if (currentBookId === editId) renderOpenBookDetails();
+        else renderBookshelf();
+        showToast('Perubahan buku disimpan!');
+      } else {
+        const newBook = {
+          id: 'book-' + Date.now(),
+          title,
+          icon,
+          color,
+          textColor,
+          texture,
+          targetAmount,
+          deadline,
+          notes: '',
+          breakdown: [],
+          deposits: []
+        };
+        books.push(newBook);
+        saveToStorage();
+        closeBookModal();
+        renderBookshelf();
+        showToast('Buku baru ditambahkan ke rak!');
+      }
+    }
+
+    function deleteCurrentBook() {
+      if (!currentBookId) return;
+      if (!confirm('Yakin ingin menghapus buku goal ini beserta seluruh catatannya?')) return;
+      books = books.filter(b => b.id !== currentBookId);
+      saveToStorage();
+      closeBook();
+      showToast('Buku berhasil dihapus');
+    }
+
+    /* =========================================================
+       BACKUP & RESTORE JSON
+       ========================================================= */
+    function exportDataJSON() {
+      const dataStr = JSON.stringify(books, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `my-goal-bookshelf-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup JSON berhasil diunduh');
+    }
+
+    function importDataJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          const imported = JSON.parse(evt.target.result);
+          if (Array.isArray(imported)) {
+            books = imported;
+            saveToStorage();
+            if (currentBookId) closeBook();
+            else renderBookshelf();
+            showToast('Data berhasil di-restore!');
+          }
+        } catch (err) {
+          alert('Format file JSON tidak valid.');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function resetDemoData() {
+      if (!confirm('Kembalikan data rak buku ke contoh awal?')) return;
+      books = structuredClone(DEFAULT_BOOKS);
+      saveToStorage();
+      renderBookshelf();
+      showToast('Contoh buku dikembalikan');
+    }
+
+    window.addEventListener('resize', () => {
+      if (!currentBookId) renderBookshelf();
+    });
+
+    init();
+  </script>
+</body>
+</html>
